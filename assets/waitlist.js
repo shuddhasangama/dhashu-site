@@ -24,7 +24,8 @@
   const areas=el('div'); neighbourhoods.append(areas);
   const other=el('input');other.name='other_location';other.maxLength=160;other.placeholder='Your country and city';other.hidden=true;
   const consentLabel=el('label');const consent=el('input');consent.type='checkbox';consent.required=true;
-  consentLabel.append(consent,document.createTextNode(' '+config.consent_text));
+  consentLabel.append(consent,document.createTextNode(' '+config.consent_text+' '));
+  const policy=el('a','Read our privacy policy.');policy.href='/privacy/';policy.target='_blank';policy.rel='noopener';consentLabel.append(policy);
   const trap=el('input');trap.name='website';trap.tabIndex=-1;trap.autocomplete='off';trap.hidden=true;
   const shareLabel=el('label'), share=el('input');share.type='checkbox';share.checked=false;
   shareLabel.append(share,document.createTextNode(' Include my introductory story answers to help plan DhaShu.'));
