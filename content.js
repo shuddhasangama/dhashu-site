@@ -162,7 +162,6 @@ window.DHASHU = {
       'Age and date of birth',
       'Nationality',
       'Identity, matched to a live face capture',
-      'Employment history',
       'Education',
       'Salary band, confirmed against income tax records'
     ],
@@ -183,7 +182,7 @@ window.DHASHU = {
     lede: 'Not aspirations. Each one is a mechanism you will meet somewhere in the journey.',
     items: [
       { icon: 'target',   title: 'One at a time, by design',             body: 'An antidote to choice overload. Attention given to one person is worth more than attention split across forty.' },
-      { icon: 'shield',   title: 'Verified before you ever meet',        body: 'Security at the core, not a paid upgrade. Age, identity, employment, education and salary confirmed by licensed partners.' },
+      { icon: 'shield',   title: 'Verified before you ever meet',        body: 'Security at the core, not a paid upgrade. Age, identity, education and salary confirmed by licensed partners. Employment details are self-declared.' },
       { icon: 'calendar', title: 'A weekly rhythm, not an endless scroll', body: 'Matches arrive, availability is set, dates happen. Dating gets a cadence and a finish line.' },
       { icon: 'exchange', title: 'REACH — the reality check',           body: 'Matching reads both directions: what you are looking for, and who is genuinely open to you. Expectations align before hope is invested.' },
       { icon: 'document', title: 'Expectation-setting playbooks',        body: 'The invisible fairness contract, made visible. No guessing games, and no suspicion of being taken advantage of.' },

@@ -40,8 +40,8 @@
       source: 'Pune police say one man messaged ' + LINK('https://www.tribuneindia.com/news/diaspora/perth-based-nri-messaged-3000-women-on-matrimonial-site-using-fake-identity/amp', '3,194 women') + ' on a matrimonial site under a fake name. One in five US dating app users admit lying about their age (' + LINK('https://statista.com/statistics/1481187/us-online-dating-users-lying-on-profiles', 'Forbes survey, 2024') + ').',
       question: 'Would you have caught it?',
       options: ['Yes, on the first video call', 'Maybe, once we met', 'Probably not'],
-      head: 'Six things are checked before any profile can match.',
-      list: ['Name', 'Age', 'Address', 'Employment', 'Court cases', 'Identity, matched to a live face capture']
+      head: 'Identity and background checks come before matching.',
+      list: ['Name', 'Age', 'Address', 'Court cases', 'Identity, matched to a live face capture']
     },
     'two-way': {
       kicker: 'TWO-WAY MATCH', phone: 'two-way',
@@ -153,7 +153,6 @@
         row('NAME', 'Rohit Oberoi', 'NO MATCH', 1.2, 'bad') +
         row('AGE', '34', 'ID SAYS 42', 1.6, 'bad') +
         row('ADDRESS', 'Pune', 'OUTSIDE INDIA', 2.0, 'bad') +
-        row('EMPLOYMENT', 'A Pune IT firm', 'NOT FOUND', 2.4, 'bad') +
         row('COURT', 'Declared: none', '1 FOUND', 2.8, 'bad') +
         row('IDENTITY', 'Live face capture', 'NO MATCH', 3.2, 'bad') +
         banner('Not verified. Can’t match.', 4.3, 'bad'));

@@ -11,7 +11,7 @@
 <meta property="og:title" content="DhaShu · Start with truth. Build with trust.">
 <meta property="og:description" content="Verified before anyone sees you. Shared only when you both say yes. At your own pace.">
 <meta property="og:url" content="https://dhashu.com/home.html">
-<meta property="og:image" content="https://dhashu.com/share-card.jpg">
+<meta property="og:image" content="https://dhashu.com/media/share-card-20261209.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F3EC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -388,15 +388,15 @@ footer .legal { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(-
 </style>
 
 <link rel="stylesheet" href="assets/video-player.css">
+<link rel="stylesheet" href="/assets/brand.css?v=20261209">
+<link rel="icon" href="/media/dhashu-mark-20261209.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="DhaShu, back to top">
-      <svg viewBox="22 22 56 56" aria-hidden="true"><path d="M34 28h14a22 22 0 0 1 0 44H34z" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="46" cy="50" r="5" fill="var(--accent)"/></svg>
-      DhaShu
+    <a class="brand" href="#top" aria-label="DhaShu, back to top"><img class="dhashu-wordmark" src="/media/dhashu-wordmark-20261209.png" alt="DhaShu" width="856" height="210">
     </a>
     <span class="status"><span class="dot" aria-hidden="true"></span>Opening in India's metro cities</span>
     <nav aria-label="Main">
@@ -456,9 +456,9 @@ footer .legal { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(-
     <div class="why-grid" aria-live="polite">
       <div class="pcard">
         <div class="vis"><div class="chips">
-          <span class="chip">Name <b class="q">?</b></span><span class="chip">Age <b class="q">?</b></span><span class="chip">Job <b class="q">?</b></span>
+          <span class="chip">Name <b class="q">?</b></span><span class="chip">Age <b class="q">?</b></span><span class="chip">Identity <b class="q">?</b></span>
         </div></div>
-        <p data-why="People lie about name, age and job, and you can't check." data-how="We verify first.">People lie about name, age and job, and you can't check.</p>
+        <p data-why="People can misrepresent their name, age or identity." data-how="We verify first.">People can misrepresent their name, age or identity.</p>
       </div>
       <div class="pcard">
         <div class="vis"><div class="cards" aria-hidden="true">
@@ -516,7 +516,7 @@ footer .legal { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(-
                   <button type="button" class="tile" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/></svg>Custom together</button>
                 </div></div></div>
               <div class="st3"><span class="n" aria-hidden="true">2</span><div><b>Stats</b><span class="d">Checked, not claimed.</span>
-                <div class="mini"><em>Name</em><em>Age</em><em>Address</em><em>Employment</em><em>Court cases</em><em>Identity</em></div></div></div>
+                <div class="mini"><em>Name</em><em>Age</em><em>Address</em><em>Court cases</em><em>Identity</em></div></div></div>
               <div class="st3"><span class="n" aria-hidden="true">3</span><div><b>Chemistry</b><span class="d">Activities, hobbies and a real date.</span></div></div>
             </div>
           </div>
@@ -718,12 +718,12 @@ footer .legal { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(-
     new IntersectionObserver(function (es) { es[0].isIntersecting ? on() : off(); }, { threshold: .35 }).observe(el);
   }
 
-  /* hero pop-up: most apps vs DhaShu (Name, Age, Job) */
+  /* hero pop-up: most apps vs DhaShu (Name, Age, Identity) */
   var rec = $('#record'), recRows = $('#recRows'), recNote = $('#recNote');
   var recNotes = { dhashu: 'Background-verified before anyone sees this profile.', else: 'A bio says whatever someone typed. No one checks it.' };
   function drawRec() {
     var m = rec.dataset.mode;
-    recRows.innerHTML = ['Name', 'Age', 'Job'].map(function (r) { return '<li>' + r + '<span class="pill">' + CHECK + '<em>' + (m === 'dhashu' ? 'Checked' : 'Claimed') + '</em></span></li>'; }).join('');
+    recRows.innerHTML = ['Name', 'Age', 'Identity'].map(function (r) { return '<li>' + r + '<span class="pill">' + CHECK + '<em>' + (m === 'dhashu' ? 'Checked' : 'Claimed') + '</em></span></li>'; }).join('');
     recNote.textContent = recNotes[m];
   }
   $$('.seg button', rec).forEach(function (b) {
@@ -780,7 +780,7 @@ footer .legal { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(-
   }
 
   /* §1 verify */
-  var V = ['Name', 'Age', 'Address', 'Employment', 'Court cases', 'Identity, matched to a live face capture'];
+  var V = ['Name', 'Age', 'Address', 'Court cases', 'Identity, matched to a live face capture'];
   var vbox = $('#verify'), vlist = $('#vlist');
   var vnotes = { dhashu: 'Background-verified before anyone sees this profile.', else: 'A bio says whatever someone typed. No one checks it.' };
   function drawV() {
