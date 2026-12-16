@@ -1,21 +1,4 @@
 'use strict';
-const concerns=all('.worries article');
-const worries=concerns.map(card=>[card.querySelector('h3').textContent,card.querySelector('p').textContent]);
-const answers=[
-  ['See what’s verified.','DigiLocker supplies the name and date of birth from Aadhaar. A live face check links the person to their ID. Employment checks depend on available records.'],
-  ['Start with a shared Vision.','Compare the life you each want before deciding to meet. A shared hobby is lovely. Agreeing on whether to have children matters, too.'],
-  ['Set the terms together.','Choose a place and a split you can both afford. If the plan changes, either person can pause and ask for a new agreement.']
-];
-all('.why-choice button').forEach((button,index)=>button.onclick=()=>{
-  switchChoice('.why-choice button',index);
-  concerns.forEach((card,i)=>{
-    const [title,body]=(index?answers:worries)[i];
-    card.querySelector('h3').textContent=title;
-    card.querySelector('p').textContent=body;
-  });
-  appear($('.worries'));
-});
-
 const promises=[
   ['Know what’s been checked.','Everyone goes through background checks before introductions. See which details come from records and which someone shared about themselves.','How checks continue','#trust'],
   ['Matches start with how you want to live, not with photos.','Three steps, in this order.','See the app screens','#screens'],
@@ -140,7 +123,7 @@ function selectPromise(index){
   appear($('.promise-card'));
 }
 all('.promise-nav button').forEach((btn,i)=>btn.onclick=()=>selectPromise(i));
-all('[data-promise]').forEach(a=>a.onclick=()=>selectPromise(Number(a.dataset.promise)));
+
 selectPromise(location.hash==='#vision'?1:0);
 window.addEventListener('hashchange',()=>{
   if(location.hash==='#vision')selectPromise(1);
@@ -231,3 +214,121 @@ shot.onclick=()=>{
   if(!zoomed)gallery.scrollTo(0,0);
 };
 shot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shot.click()}};
+
+// Paraphrased themes from conversations, without identifying or quoting participants.
+const cafeNotes=[
+  {
+    title:'Months in, different futures.',
+    worry:'Two people can get along beautifully for months before discovering they disagree about children or the place of faith at home.',
+    feature:'Vision & Stats',
+    response:'Share your plans for children in Vision and your faith in Stats. Then talk about what each would mean in your home.',
+    action:'View Vision', screen:0
+  },
+  {
+    title:'A number can wait.',
+    worry:'A request for WhatsApp or Instagram at the end of a lovely date can put you on the spot.',
+    feature:'Mutual consent',
+    response:'Take time to think. You decide separately about your phone number and social profiles. Sharing each one takes two yeses.',
+    action:'Try sharing', promise:2
+  },
+  {
+    title:'Would coffee be enough?',
+    worry:'When the whole date revolves around the newest restaurant in town, it’s easy to wonder if a simpler invitation would get the same yes.',
+    feature:'Shared expectations',
+    response:'Pick a place you both like, set a comfortable budget and agree on how to share the bill before you meet.',
+    action:'Try a bill split', promise:3
+  },
+  {
+    title:'Who’s behind the profile?',
+    worry:'The fear of a scam can come with another worry. What if friends or family find out and judge you?',
+    feature:'Trust & safety',
+    response:'See which details have been checked and keep your contact information private. Background checks can’t guarantee someone’s intentions.',
+    action:'Explore the checks', href:'#trust'
+  },
+  {
+    title:'How do I bring it up?',
+    worry:'A question about family, faith or money can feel too personal to ask and too important to leave unanswered.',
+    feature:'Guru',
+    response:'Practise a first sentence privately with Guru. Tell your date why it matters and ask when they’d feel comfortable talking.',
+    action:'Meet Guru', href:'#guru'
+  },
+  {
+    title:'Do we both have to run?',
+    worry:'Loving marathons might simply mean wanting a partner who understands those early Sunday mornings.',
+    feature:'Chemistry',
+    response:'Choose the activities you enjoy. For each one, decide whether it matters if your partner shares that interest.',
+    action:'View Chemistry', screen:2
+  },
+  {
+    title:'A good evening. Then silence.',
+    worry:'When a call goes unanswered, it’s hard to know whether to try again. A kind, clear answer matters either way.',
+    feature:'After the date',
+    response:'Reflect privately and say whether you’d like to meet again. A second date takes two yeses. Either person can close the pairing.',
+    action:'Try a first date', trial:true
+  },
+  {
+    title:'Are we giving this a chance?',
+    worry:'It’s hard to feel present when you’re wondering how many other introductions your date is juggling.',
+    feature:'One at a time',
+    response:'Once you both say yes, DhaShu pauses other introductions for the week. You decide together what exclusivity means beyond that.',
+    action:'Explore dating', href:'#journey'
+  },
+  {
+    title:'Who says it first?',
+    worry:'You’d love to call it a relationship. Saying so can feel risky when you don’t know if the other person is ready.',
+    feature:'Your pace',
+    response:'Use the next stage as a conversation starter. Share what you want and give each other time. Move forward when you both feel ready.',
+    action:'Explore the stages', promise:5
+  },
+  {
+    title:'Are we still on for Saturday?',
+    worry:'One person thinks the date is confirmed. The other is waiting for another message. A last-minute cancellation leaves both disappointed.',
+    feature:'Shared playbook',
+    response:'Agree on the time and place, what counts as confirmation and how you’ll let each other know if plans change.',
+    action:'Try the playbook', promise:4
+  }
+];
+const pages=cafeNotes.map(note=>{
+  const article=document.createElement('article');
+  article.innerHTML='<h3></h3><p></p><div class="tag"></div><p></p>';
+  article.querySelector('h3').textContent=note.title;
+  article.querySelector('p').textContent=note.worry;
+  article.querySelector('.tag').textContent='DhaShu · '+note.feature;
+  article.lastElementChild.textContent=note.response;
+  return $('#note-pages').appendChild(article);
+});
+let noteIndex=0;
+function showNote(index){
+  noteIndex=(index+cafeNotes.length)%cafeNotes.length;
+  const note=cafeNotes[noteIndex];
+  pages.forEach((page,n)=>page.setAttribute('aria-hidden',n!==noteIndex));
+  $('#note-number').textContent=String(noteIndex+1).padStart(2,'0')+' / '+pages.length;
+  const button=$('#note-screen'),link=$('#note-link');
+  button.hidden=note.screen===undefined&&!note.trial;
+  link.hidden=!button.hidden;
+  if(button.hidden){
+    link.textContent=note.action+' →';
+    link.href=note.href||'#promises';
+    link.onclick=()=>{
+      if(note.promise!==undefined)selectPromise(note.promise);
+      if(note.href==='#journey')stage(0);
+    };
+  }else{
+    button.textContent=note.action+' ↗';
+    button.onclick=()=>{
+      if(note.trial){dateStep('start');trial.showModal()}
+      else openScreens(note.screen);
+    };
+  }
+  appear(pages[noteIndex]);
+}
+all('.note-arrows button').forEach((button,i)=>button.onclick=()=>showNote(noteIndex+(i?1:-1)));
+$('.notepad').onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    const follow=document.activeElement.closest('.note-links');
+    showNote(noteIndex+(e.key==='ArrowLeft'?-1:1));
+    if(follow)follow.querySelector(':not([hidden])').focus();
+  }
+};
+showNote(0);

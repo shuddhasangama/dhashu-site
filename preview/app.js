@@ -22,7 +22,7 @@ $('header').addEventListener('focusout',e=>{if(!$('header').contains(e.relatedTa
 const scenes=[
   ['Dating with marriage in mind','Love, with','intention.','Start with a date. Meet one verified person at a time and see where a real conversation takes you.'],
   ['One introduction at a time','Start with','a date.','Coffee this Saturday? When you both say yes, other introductions pause. Plan a date that feels fair to both of you.'],
-  ['Start with Truth and Build with Trust','A life built','together.','Built for meaningful relationships that last, not just matches that spark.']
+  ['Start with truth. Build with trust.','A life built','together.','Built for meaningful relationships that last, not just matches that spark.']
 ];
 let current=0;
 function scene(index) {
