@@ -198,7 +198,7 @@ const screenList=[
 ];
 function openScreens(index){
   switchChoice('.screen-buttons button',index);
-  shot.src='assets/'+screenList[index][0]+'.jpeg';
+  shot.src='/preview/assets/'+screenList[index][0]+'.jpeg';
   shot.alt=screenList[index][1]+'. Toggle zoom';
   shot.classList.remove('zoomed');
   shot.setAttribute('aria-pressed','false');

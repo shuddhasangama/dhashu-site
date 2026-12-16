@@ -1,0 +1,47 @@
+#sign{padding:clamp(56px,6vw,108px) 0;background:#25372f}
+.join-layout{display:grid;grid-template-columns: .8fr 1.2fr;gap:6%;align-items:center}
+.join-intro .kicker{color:#ffc2a9}
+.join-intro p{max-width:33ch;line-height:1.6;font-size:clamp(17px,1.4vw,22px);margin-top:24px;color:#fff5ed}
+.join-panel{min-width:0;background:var(--paper);color:var(--ink);border-radius:26px;padding:clamp(25px,3vw,48px)}
+#wl,.join-fields{display:grid;gap:18px}
+.join-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#wl label,#wl legend{font-size:15px;font-weight:600;min-width:0;line-height:1.45}
+#wl small{font-weight:400;color:var(--muted);font-size:13px}
+#wl select,#wl input:not([type=checkbox]){
+  display:block;margin:7px 0 0;padding:12px 13px;width:100%;min-height:49px;border:1px solid #cfbda9;
+  border-radius:10px;font:400 16px DM,Arial,sans-serif;background:#fff;color:var(--ink)
+}
+#wl select{cursor:pointer}
+#wl input:not([type=checkbox]){cursor:text}
+#wl fieldset{margin:0;padding:0;min-width:0;border:0}
+#wl legend{padding:0}
+#wl .areas{margin-top:9px;display:flex;flex-wrap:wrap;gap:7px}
+#wl .areas label{display:flex;position:relative}
+#wl .areas input{position:absolute;opacity:0;inset:0;height:100%;margin:0}
+#wl .areas span{display:flex;align-items:center;padding:8px 13px;min-height:44px;border:1px solid #cfbda9;border-radius:32px;font-size:14px;font-weight:500}
+#wl .areas input:checked+span{background:#25372f;color:white;border-color:#25372f}
+#wl .areas input:checked+span:before{content:'✓';margin-right:6px}
+#wl .areas input:focus-visible+span{outline:3px solid #339bb2;outline-offset:2px}
+#wl .areas input:disabled+span{opacity:.55}
+#wl .join-check{display:flex;align-items:start;gap:10px;font-size:14px;line-height:1.5;font-weight:400;cursor:pointer}
+#wl .join-check input{margin:2px 0 0;width:18px;height:18px;flex:none}
+#wl a,footer .legal a{color:var(--terra);text-decoration:underline}
+#wl .btn,#retry{margin:0}
+#wl .btn:disabled{opacity:.6;cursor:wait;transform:none}
+#wlStatus{font-size:14px;color:#963921}
+#wlStatus:empty{display:none}
+.join-foot{font-size:13px;color:var(--muted);text-align:center}
+#done p{margin-top:16px}
+footer .legal{width:100%;border-top:1px solid var(--line);padding-top:20px;font-size:13px}
+@media(max-width:900px){
+  .join-layout{grid-template-columns:1fr;gap:30px;max-width:610px}
+  #sign h2{font-size:clamp(46px,8vw,64px);max-width:none}
+  .join-intro p{max-width:48ch;margin-top:14px}
+}
+@media(max-width:550px){
+  .join-layout{width:91%}
+  .join-intro{padding:0 5px}
+  .join-panel{padding:24px 18px;border-radius:18px}
+  .join-fields{grid-template-columns:1fr}
+  #wl,.join-fields{gap:15px}
+}

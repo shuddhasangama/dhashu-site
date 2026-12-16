@@ -20,7 +20,7 @@ document.addEventListener('keydown',e=>{
 $('header').addEventListener('focusout',e=>{if(!$('header').contains(e.relatedTarget)) showMenu(false)});
 
 const scenes=[
-  ['Dating with marriage in mind','Love, with','intention.','Start with a date. Meet one verified person at a time and see where a real conversation takes you.'],
+  ['Dating for long-term companionship','Love, with','intention.','Start with a date. Meet one verified person at a time and see where a real conversation takes you.'],
   ['One introduction at a time','Start with','a date.','Coffee this Saturday? When you both say yes, other introductions pause. Plan a date that feels fair to both of you.'],
   ['Start with truth. Build with trust.','A life built','together.','Built for meaningful relationships that last, not just matches that spark.']
 ];
@@ -103,7 +103,6 @@ movie.onclick=e=>{
   const r=movie.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)movie.close();
 };
-const source=new URLSearchParams(location.search).get('utm_source');
 const trial=$('#trial');
 let coffee=true,third=false;
 function dateStep(step) {
@@ -153,4 +152,3 @@ function dateStep(step) {
 all('#tryDate,.launch-date').forEach(btn=>btn.onclick=()=>{dateStep('start');trial.showModal()});
 $('#resetDate').onclick=()=>dateStep('start');
 $('.dismiss').onclick=()=>trial.close();
-if(source) all('a[href$="#sign"]').forEach(a=>{const url=new URL(a.href);url.searchParams.set('utm_source',source.slice(0,300));a.href=url.href});
