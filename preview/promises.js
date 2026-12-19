@@ -7,25 +7,24 @@ const promises=[
   ['Agree before you meet.','Your playbook records how you’ll treat each other. If something feels unfair, pause, say what changed and revisit the plan together. It’s a personal agreement without legal force.','Try the playbook','#trial'],
   ['Your life. Your journey.','Take the time you need. Move forward only when you both feel ready. Guru, your AI relationship navigator, is there through all four stages.','Meet Guru','#guru']
 ];
-const panel=$('#example');
 const tag=t=>'<div class="tag">'+t+'</div>';
 const group=(names,active=0)=>'<div class="switch">'+names.map((name,i)=>'<button aria-pressed="'+(i===active)+'">'+name+'</button>').join('')+'</div>';
-function bindGroup(fn,initial=0){
-  const buttons=all('#example .switch button');
+function bindGroup(panel,fn,initial=0){
+  const buttons=panel.querySelectorAll('.switch button');
   buttons.forEach((btn,i)=>btn.onclick=()=>{
-    switchChoice('#example .switch button',i);
+    buttons.forEach((button,n)=>button.setAttribute('aria-pressed',n===i));
     fn(i);
   });
-  buttons[initial].click();
+  fn(initial);
 }
-function verification(){
+function verification(panel){
   panel.innerHTML=group(['Profile alone','On DhaShu'],1)+'<div class="evidence"></div><p class="hint">Example only. Coverage depends on available records.</p>';
   const fields=[['Name and age','Self-reported','DigiLocker'],['Address','Self-reported','Aadhaar document'],['Identity','Photo only','Live face check'],['Current job','Self-reported','Checked if available'],['Court and FIR records','Unknown','Records screened'],['Education','Self-reported','Self-declared unless verified']];
-  bindGroup(i=>{
-    $('.evidence').innerHTML=fields.map(row=>'<div><span>'+row[0]+'</span><b class="'+(i?'checked':'')+'">'+row[1+i]+'</b></div>').join('');
+  bindGroup(panel,i=>{
+    panel.querySelector('.evidence').innerHTML=fields.map(row=>'<div><span>'+row[0]+'</span><b class="'+(i?'checked':'')+'">'+row[1+i]+'</b></div>').join('');
   },1);
 }
-function vision(){
+function vision(panel){
   const plans=[
     ['Family','together','Kids, a shared home and travel, with emotional closeness at the heart.','<circle cx="8" cy="8" r="3"/><circle cx="24" cy="8" r="3"/><circle cx="16" cy="16" r="2.6"/><path d="M2.5 26v-6a5.5 5.5 0 0 1 9-4.2M29.5 26v-6a5.5 5.5 0 0 0-9-4.2M11 28v-2a5 5 0 0 1 10 0v2"/>'],
     ['Two','together','A home for two, with room to travel and no plans for kids.','<circle cx="11.5" cy="16" r="8.5"/><circle cx="20.5" cy="16" r="8.5"/>'],
@@ -66,7 +65,7 @@ function vision(){
     };
   });
 }
-function consent(){
+function consent(panel){
   panel.innerHTML=tag('Try both sides')+'<div class="pair"><span></span><span>You</span><span>Match</span></div>';
   ['Social profiles','Phone number','Invitation'].forEach((label,i)=>{
     const row=document.createElement('div');
@@ -86,41 +85,49 @@ function consent(){
   });
   panel.insertAdjacentHTML('beforeend','<p class="hint">Try a switch. This example never shares personal details.</p>');
 }
-function splitExample(){
+function splitExample(panel){
   panel.innerHTML=tag('Dinner for two · ₹1,200')+group(['Half each','I pay ⅓','I pay ⅔'])+'<div class="money"><div></div></div><div class="amounts" aria-live="polite"></div><p class="hint">An example you can change together before the date.</p>';
-  bindGroup(i=>{
+  bindGroup(panel,i=>{
     const amount=[600,400,800][i];
-    $('.money div').style.width=amount/12+'%';
-    $('.amounts').innerHTML='<span>You <b>₹'+amount+'</b></span><span>Your date <b>₹'+(1200-amount)+'</b></span>';
+    panel.querySelector('.money div').style.width=amount/12+'%';
+    panel.querySelector('.amounts').innerHTML='<span>You <b>₹'+amount+'</b></span><span>Your date <b>₹'+(1200-amount)+'</b></span>';
   });
 }
-function playbook(){
+function playbook(panel){
   panel.innerHTML=tag('Our playbook · Saturday coffee')+'<div class="rules"><p>Meet at the café at 4 pm.</p><p>Split ₹400 equally. Check before spending more.</p><p>Take photos or exchange numbers only if you both agree.</p></div><div class="signs"><button aria-pressed="false">You sign</button><button aria-pressed="false">Your date signs</button></div><p class="hint" aria-live="polite">Try signing for both people in this example.</p>';
   all('.signs button').forEach((btn,i)=>btn.onclick=()=>{
     const yes=btn.getAttribute('aria-pressed')==='false';
     btn.setAttribute('aria-pressed',yes);
     btn.textContent=yes?['You signed ✓','Date signed ✓'][i]:['You sign','Your date signs'][i];
-    $('#example .hint').textContent=['The plan is open for discussion.','Waiting for the other person.','Both signed. Either of you can still change your mind.'][all('.signs [aria-pressed=true]').length];
+    panel.querySelector('.hint').textContent=['The plan is open for discussion.','Waiting for the other person.','Both signed. Either of you can still change your mind.'][all('.signs [aria-pressed=true]').length];
   });
 }
-function pace(){
+function pace(panel){
   panel.innerHTML=tag('DREAM · Explore each stage')+group(['Dating','Relationship','Engaged','Married'])+'<blockquote aria-live="polite"></blockquote><p class="hint">A question from Guru for each stage. There’s no countdown.</p>';
-  bindGroup(i=>$('#example blockquote').textContent=['“What would make you feel at ease on a first date?”','“What would a fair division of chores look like to you?”','“What do you want to decide together before the wedding?”','“What small ritual would you love to bring back?”'][i]);
+  bindGroup(panel,i=>panel.querySelector('blockquote').textContent=['“What would make you feel at ease on a first date?”','“What would a fair division of chores look like to you?”','“What do you want to decide together before the wedding?”','“What small ritual would you love to bring back?”'][i]);
 }
-function selectPromise(index){
-  const [title,body,action,href]=promises[index];
-  switchChoice('.promise-nav button',index);
-  $('#promiseIndex').textContent='Promise 0'+(index+1);
-  $('#promiseTitle').textContent=title;
-  $('#promiseBody').textContent=body;
-  const link=$('#promiseLink');
+// Construct each example once so choices survive a full rotation.
+const promiseCards=promises.map(([title,body,action,href],index)=>{
+  const card=$('#promise-template').content.firstElementChild.cloneNode(true);
+  card.inert=true;
+  card.querySelector('.tag').textContent='Promise 0'+(index+1);
+  card.querySelector('h3').textContent=title;
+  card.querySelector('.promise-body').textContent=body;
+  const link=card.querySelector('a');
   link.href=href;
   link.textContent=action+' →';
   link.onclick=href==='#trial'?e=>{e.preventDefault();coffee=true;third=false;dateStep(index===4?'rules':'start');trial.showModal()}:null;
   if(href==='#screens')link.onclick=e=>{e.preventDefault();openScreens(0)};
-  panel.className='example-'+index;
-  [verification,vision,consent,splitExample,playbook,pace][index]();
-  appear($('.promise-card'));
+  const panel=card.querySelector('.example');
+  panel.classList.add('example-'+index);
+  $('.promise-deck').append(card);
+  [verification,vision,consent,splitExample,playbook,pace][index](panel);
+  return card;
+});
+function selectPromise(index){
+  switchChoice('.promise-nav button',index);
+  promiseCards.forEach((card,i)=>card.inert=i!==index);
+  appear(promiseCards[index]);
 }
 all('.promise-nav button').forEach((btn,i)=>btn.onclick=()=>selectPromise(i));
 

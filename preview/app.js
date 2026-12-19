@@ -42,13 +42,6 @@ function scene(index) {
 all('.arrows button').forEach((btn,i)=>btn.onclick=()=>scene(current+(i?1:-1)));
 all('.bars button').forEach((btn,i)=>btn.onclick=()=>scene(i));
 $('.hero-foot').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();scene(current+(e.key==='ArrowLeft'?-1:1))}};
-let start;
-$('.hero').addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
-$('.hero').addEventListener('touchend',e=>{
-  if(!start || e.target.closest('header,button,a'))return;
-  const end=e.changedTouches[0],dx=end.clientX-start.clientX;
-  if(Math.abs(dx)>55 && Math.abs(dx)>1.6*Math.abs(end.clientY-start.clientY))scene(current+(dx<0?1:-1));
-},{passive:true});
 
 const steps=[
   ['Start with a date.','See one introduction at a time. If you both say yes, other introductions pause for the week. Share your availability, choose a place and agree on boundaries and the bill in a short playbook. After the date, reflect privately and decide whether to meet again.'],
@@ -59,15 +52,23 @@ const steps=[
 function switchChoice(selector,index) {
   all(selector).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
 }
+// Stack the descriptions so a change of stage never moves the rest of the page.
+const descriptions=steps.map(([heading,body])=>{
+  const text=document.createElement('div');
+  text.innerHTML='<h3></h3><p></p>';
+  text.firstChild.textContent=heading;
+  text.lastChild.textContent=body;
+  return text;
+});
+$('.stage-copy').append(...descriptions);
 let activeStage=0;
 function stage(index) {
   activeStage=index;
   $('#tryDate').hidden=index!==0;
   switchChoice('.chapters button',index);
-  $('.chapter h3').textContent=steps[index][0];
-  $('.chapter p').textContent=steps[index][1];
+  descriptions.forEach((text,i)=>text.inert=i!==index);
   $('#nextStage').firstChild.nodeValue=['Next, a relationship ','Next, getting engaged ','Next, married life ','Back to dating '][index];
-  appear($('.chapter'));
+  appear(descriptions[index]);
 }
 all('.chapters button').forEach((el,i)=>el.onclick=()=>stage(i));
 $('#nextStage').onclick=()=>stage((activeStage+1)%4);

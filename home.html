@@ -16,9 +16,11 @@
 <link rel="icon" href="/preview/assets/mark.svg">
 <link rel="preload" href="/preview/assets/together.webp" as="image">
 <link rel="stylesheet" href="/preview/style.css">
-<link rel="stylesheet" href="/preview/promises.css?v=cafe1">
-<script src="/preview/app.js?v=launch1" defer></script>
-<script src="/preview/promises.js?v=launch1" defer></script>
+<link rel="stylesheet" href="/preview/promises.css?v=rotate1">
+<link rel="stylesheet" href="/preview/rotation.css?v=1">
+<script src="/preview/app.js?v=rotate1" defer></script>
+<script src="/preview/promises.js?v=rotate1" defer></script>
+<script src="/preview/rotation.js?v=1" defer></script>
 <link rel="stylesheet" href="/preview/waitlist.css?v=launch1">
 <script src="/preview/waitlist.js?v=launch1" defer></script>
 </head>
@@ -125,8 +127,11 @@
 <button aria-pressed="false"><span>5</span>Your shared playbook</button>
 <button aria-pressed="false"><span>6</span>Your life, your pace</button>
 </div>
-<div class="promise-card"><div class="p-text"><span class="tag" id="promiseIndex"></span><h3 id="promiseTitle" aria-live="polite"></h3><p id="promiseBody"></p><a class="text-link" id="promiseLink"></a></div>
-<div id="example"></div></div>
+<div class="promise-deck" aria-live="polite"></div>
+<template id="promise-template">
+<div class="promise-card"><div class="p-text"><span class="tag"></span><h3></h3><p class="promise-body"></p><a class="text-link"></a></div>
+<div class="example"></div></div>
+</template>
 </div></div></section>
 <section id="journey" class="wrap block">
 <div class="kicker">The DREAM journey</div>
@@ -139,19 +144,19 @@
 <button aria-pressed="false"><span>03</span>Engaged</button>
 <button aria-pressed="false"><span>04</span>Married</button>
 </div>
-<article class="chapter" aria-live="polite"><h3></h3><p></p><div class="chapter-links"><button id="tryDate" class="btn">Try a first date <svg class="ic"><use href="#arrow"/></svg></button><button class="text-link" id="nextStage">Next stage <svg class="ic"><use href="#arrow"/></svg></button></div></article>
+<article class="chapter" aria-live="polite"><div class="stage-copy"></div><div class="chapter-links"><button id="tryDate" class="btn">Try a first date <svg class="ic"><use href="#arrow"/></svg></button><button class="text-link" id="nextStage">Next stage <svg class="ic"><use href="#arrow"/></svg></button></div></article>
 </section>
 <section id="trust" class="blush"><div class="wrap block split">
 <div><div class="kicker">Trust &amp; safety</div><h2>Feel the spark.<br><em>Know who you’re meeting.</em></h2>
 <p class="lead">Verification starts before your first introduction. Regular check-ins help both of you see what’s current, what’s changed and what needs another look.</p>
 <button class="text-link filmLink">See the app <svg class="ic"><use href="#arrow"/></svg></button></div>
-<div class="checks">
+<div class="check-panel"><div class="checks">
 <details open><summary>How checks continue as you grow closer</summary><p>When a verified detail changes, it goes back for review. In a relationship, changes are disclosed to your partner. You can choose to share check statuses and dates, so you both know how recent the information is. Your documents stay private.</p></details>
 <details><summary>Identity, age and live face</summary><p>With your consent, DigiLocker supplies your Aadhaar name and date of birth. A live face check helps confirm the person behind the profile. Your full name stays private until the reveal step after you meet.</p></details>
 <details><summary>Employment and education</summary><p>Current employment can be checked when the necessary records are available. Your education, salary or workplace may be self-declared. Look for a verified status on each detail before relying on it.</p></details>
 <details><summary>Court and police records</summary><p>Screening partners check available criminal court records and First Information Reports (FIRs). Coverage varies. An FIR is a report, not a finding of guilt. Background checks can’t predict someone’s behaviour.</p></details>
 <details><summary>Privacy and mutual consent</summary><p>You both decide when to share contact details or social profiles. Saying yes to a date never implies consent to physical contact. You can change your mind at any time.</p></details>
-</div></div></section>
+</div></div></div></section>
 <section id="reach" class="wrap block split">
 <div class="demo">
 <div class="demo-top">REACH <small>Illustrative example</small></div>
